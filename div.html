@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Div</title>
+</head>
+<body>
+
+<div id="container"></div>
+<button onclick="createDiv(200,100,'Hello Box')">Create Div</button>
+
+<script>
+function createDiv(width, height, text) {
+    let div = document.createElement("div");
+    div.style.width = width + "px";
+    div.style.height = height + "px";
+    div.style.border = "1px solid black";
+    div.innerText = text;
+
+    document.getElementById("container").appendChild(div);
+}
+</script>
+
+</body>
+</html>

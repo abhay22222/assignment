@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Editor</title>
+</head>
+<body>
+
+<div id="text-container">This is some example text</div>
+
+<input type="text" id="colorbox">
+<button id="colorchange">Change Colour</button>
+
+<br><br>
+
+<input type="range" id="fontsize" min="10" max="100" value="55">
+
+<br><br>
+
+<button id="italic">Italic</button>
+<button id="underline">Underline</button>
+<button id="bold">Bold</button>
+
+<br><br>
+
+<select id="list">
+<option value="serif">Serif</option>
+<option value="sans-serif">Sans-Serif</option>
+<option value="monospace">Monospace</option>
+<option value="cursive">Cursive</option>
+<option value="fantasy">Fantasy</option>
+</select>
+
+<br><br>
+
+<button id="getstyle">Get CSS</button>
+<p id="css-props"></p>
+
+<script>
+let text = document.getElementById("text-container");
+
+document.getElementById("colorchange").onclick = function() {
+    text.style.color = document.getElementById("colorbox").value;
+};
+
+document.getElementById("fontsize").oninput = function() {
+    text.style.fontSize = this.value + "px";
+};
+
+document.getElementById("italic").onclick = function() {
+    text.style.fontStyle = text.style.fontStyle === "italic" ? "normal" : "italic";
+};
+
+document.getElementById("underline").onclick = function() {
+    text.style.textDecoration = text.style.textDecoration === "underline" ? "none" : "underline";
+};
+
+document.getElementById("bold").onclick = function() {
+    text.style.fontWeight = text.style.fontWeight === "bold" ? "normal" : "bold";
+};
+
+document.getElementById("list").onchange = function() {
+    text.style.fontFamily = this.value;
+};
+
+document.getElementById("getstyle").onclick = function() {
+    let s = "";
+    if(text.style.color) s += "color: "+text.style.color+"; ";
+    if(text.style.fontSize) s += "font-size: "+text.style.fontSize+"; ";
+    if(text.style.fontFamily) s += "font-family: "+text.style.fontFamily+"; ";
+    if(text.style.fontStyle==="italic") s += "font-style: italic; ";
+    if(text.style.textDecoration==="underline") s += "text-decoration: underline; ";
+    if(text.style.fontWeight==="bold") s += "font-weight: bold; ";
+
+    document.getElementById("css-props").innerText = s;
+};
+</script>
+
+</body>
+</html>

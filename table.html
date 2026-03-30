@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IPL 2022 Points Table</title>
+</head>
+<body>
+
+  <h2>IPL 2022 Points Table</h2>
+
+  <!-- Sorting Buttons -->
+  <button onclick="sortByNRRAsc()">Sort NRR ↑</button>
+  <button onclick="sortByNRRDesc()">Sort NRR ↓</button>
+  <button onclick="sortByPoints()">Sort by Points</button>
+
+  <br><br>
+
+  <table border="1" id="pointsTable">
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>Matches</th>
+        <th>Won</th>
+        <th>Lost</th>
+        <th>Points</th>
+        <th>NRR</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // IPL 2022 Data (All Teams)
+    let teamsData = [
+      { team: "Gujarat Titans", M: 14, W: 10, L: 4, P: 20, NRR: 0.316 },
+      { team: "Rajasthan Royals", M: 14, W: 9, L: 5, P: 18, NRR: 0.298 },
+      { team: "Lucknow Super Giants", M: 14, W: 9, L: 5, P: 18, NRR: 0.251 },
+      { team: "Royal Challengers Bangalore", M: 14, W: 8, L: 6, P: 16, NRR: -0.253 },
+      { team: "Delhi Capitals", M: 14, W: 7, L: 7, P: 14, NRR: 0.204 },
+      { team: "Punjab Kings", M: 14, W: 7, L: 7, P: 14, NRR: 0.126 },
+      { team: "Kolkata Knight Riders", M: 14, W: 6, L: 8, P: 12, NRR: 0.146 },
+      { team: "Sunrisers Hyderabad", M: 14, W: 6, L: 8, P: 12, NRR: -0.379 },
+      { team: "Chennai Super Kings", M: 14, W: 4, L: 10, P: 8, NRR: -0.203 },
+      { team: "Mumbai Indians", M: 14, W: 4, L: 10, P: 8, NRR: -0.506 }
+    ];
+
+    function displayData(data) {
+      const tableBody = document.querySelector("#pointsTable tbody");
+      tableBody.innerHTML = "";
+
+      data.forEach(team => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${team.team}</td>
+          <td>${team.M}</td>
+          <td>${team.W}</td>
+          <td>${team.L}</td>
+          <td>${team.P}</td>
+          <td>${team.NRR}</td>
+        `;
+
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Sorting Functions
+    function sortByNRRAsc() {
+      const sorted = [...teamsData].sort((a, b) => a.NRR - b.NRR);
+      displayData(sorted);
+    }
+
+    function sortByNRRDesc() {
+      const sorted = [...teamsData].sort((a, b) => b.NRR - a.NRR);
+      displayData(sorted);
+    }
+
+    function sortByPoints() {
+      const sorted = [...teamsData].sort((a, b) => b.P - a.P);
+      displayData(sorted);
+    }
+
+    // Initial Load
+    displayData(teamsData);
+  </script>
+
+</body>
+</html>

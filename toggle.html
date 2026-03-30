@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Theme Toggle</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Container */
+    #app {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.4s ease;
+    }
+
+    /* DAY THEME */
+    .day {
+        background: #caf0f8;
+        color: #03045e;
+    }
+
+    .button_day {
+        background: #0077b6;
+        color: white;
+    }
+
+    /* NIGHT THEME */
+    .night {
+        background: #03045e;
+        color: #caf0f8;
+    }
+
+    .button_night {
+        background: #90e0ef;
+        color: #03045e;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        margin-top: 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="app" class="day">
+    <p>I am a HashedBit student, ready to become an awesome full stack developer</p>
+    <button onclick="swapTheme()" id="swap" class="button_day">Toggle theme</button>
+</div>
+
+<script>
+function swapTheme() {
+    const app = document.getElementById("app");
+    const btn = document.getElementById("swap");
+
+    // Toggle container theme
+    app.classList.toggle("day");
+    app.classList.toggle("night");
+
+    // Toggle button theme
+    btn.classList.toggle("button_day");
+    btn.classList.toggle("button_night");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background Image */
+body {
+    background: url("bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+}
+
+/* Overlay */
+.overlay {
+    background: rgba(0, 0, 0, 0.7);
+    min-height: 100vh;
+}
+
+/* Neon Text */
+body, h1, h2, h3, p, a, li {
+    color: #0ff;
+    text-shadow:
+        0 0 5px #0ff,
+        0 0 10px #0ff,
+        0 0 20px #00f2fe,
+        0 0 40px #00f2fe;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    padding: 15px 30px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Social Links */
+.social a {
+    margin-left: 15px;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.social a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+/* Navbar */
+nav {
+    background: rgba(0,0,0,0.7);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+nav ul li {
+    padding: 15px 20px;
+}
+
+nav ul li a:hover {
+    color: #ff00ff;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Sidebar */
+aside {
+    width: 25%;
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Main */
+main {
+    width: 75%;
+}
+
+main h2 {
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #0ff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    width: 30%;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #0ff;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Footer */
+footer {
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}

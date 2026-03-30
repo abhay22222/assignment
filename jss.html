@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Tasks - Ocean UI</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #0077b6, #00b4d8);
+        color: #fff;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+    }
+
+    input {
+        padding: 8px;
+        margin: 5px 0;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-top: 5px;
+        padding: 10px;
+        background: #023e8a;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #03045e;
+    }
+
+    .output {
+        margin-top: 10px;
+        padding: 10px;
+        background: rgba(0,0,0,0.3);
+        border-radius: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<!-- 1 Scope -->
+<div class="card">
+<h3>1. Scope Example</h3>
+<button onclick="scopeExample()">Run</button>
+<div class="output" id="out1"></div>
+</div>
+
+<!-- 2 Fruits -->
+<div class="card">
+<h3>2. Get Second Fruit</h3>
+<input id="fruitsInput" placeholder="Enter fruits (comma separated)">
+<button onclick="getSecondFruit()">Get</button>
+<div class="output" id="out2"></div>
+</div>
+
+<!-- 3 Push Pop -->
+<div class="card">
+<h3>3. Push & Pop</h3>
+<input id="arrInput" placeholder="Enter array values">
+<button onclick="modifyArray()">Modify</button>
+<div class="output" id="out3"></div>
+</div>
+
+<!-- 4 Map -->
+<div class="card">
+<h3>4. Square Numbers</h3>
+<input id="mapInput" placeholder="Enter numbers">
+<button onclick="squareNumbers()">Square</button>
+<div class="output" id="out4"></div>
+</div>
+
+<!-- 5 Filter -->
+<div class="card">
+<h3>5. Filter Odd Numbers</h3>
+<input id="filterInput" placeholder="Enter numbers">
+<button onclick="filterOdd()">Filter</button>
+<div class="output" id="out5"></div>
+</div>
+
+<!-- 6 Object -->
+<div class="card">
+<h3>6. Greeting</h3>
+<input id="name" placeholder="Name">
+<input id="age" placeholder="Age">
+<input id="job" placeholder="Occupation">
+<button onclick="greetPerson()">Greet</button>
+<div class="output" id="out6"></div>
+</div>
+
+<!-- 7 Area -->
+<div class="card">
+<h3>7. Rectangle Area</h3>
+<input id="width" placeholder="Width">
+<input id="height" placeholder="Height">
+<button onclick="calculateArea()">Calculate</button>
+<div class="output" id="out7"></div>
+</div>
+
+<!-- 8 Keys -->
+<div class="card">
+<h3>8. Object Keys</h3>
+<input id="objKeys" placeholder='Enter JSON (e.g. {"a":1,"b":2})'>
+<button onclick="getKeys()">Get Keys</button>
+<div class="output" id="out8"></div>
+</div>
+
+<!-- 9 Merge -->
+<div class="card">
+<h3>9. Merge Objects</h3>
+<input id="obj1" placeholder='Object 1 JSON'>
+<input id="obj2" placeholder='Object 2 JSON'>
+<button onclick="mergeObjects()">Merge</button>
+<div class="output" id="out9"></div>
+</div>
+
+<!-- 10 Reduce -->
+<div class="card">
+<h3>10. Sum Array</h3>
+<input id="reduceInput" placeholder="Enter numbers">
+<button onclick="sumArray()">Sum</button>
+<div class="output" id="out10"></div>
+</div>
+
+</div>
+
+<script>
+
+/* 1 */
+function scopeExample() {
+    var a = 10;
+    let b = 20;
+    const c = 30;
+
+    if(true){
+        var a = 100;
+        let b = 200;
+        const c = 300;
+    }
+
+    document.getElementById("out1").innerHTML = `var=${a}, let=${b}, const=${c}`;
+}
+
+/* 2 */
+function getSecondFruit() {
+    let arr = document.getElementById("fruitsInput").value.split(",");
+    document.getElementById("out2").innerHTML = arr[1] || "Invalid input";
+}
+
+/* 3 */
+function modifyArray() {
+    let arr = document.getElementById("arrInput").value.split(",");
+    arr.push("New");
+    arr.pop();
+    document.getElementById("out3").innerHTML = arr;
+}
+
+/* 4 */
+function squareNumbers() {
+    let arr = document.getElementById("mapInput").value.split(",").map(Number);
+    let res = arr.map(n => n*n);
+    document.getElementById("out4").innerHTML = res;
+}
+
+/* 5 */
+function filterOdd() {
+    let arr = document.getElementById("filterInput").value.split(",").map(Number);
+    let res = arr.filter(n => n%2 !== 0);
+    document.getElementById("out5").innerHTML = res;
+}
+
+/* 6 */
+function greetPerson() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let job = document.getElementById("job").value;
+
+    document.getElementById("out6").innerHTML = `Hello, I am ${name}, ${age} years old, ${job}`;
+}
+
+/* 7 */
+function calculateArea() {
+    let w = document.getElementById("width").value;
+    let h = document.getElementById("height").value;
+
+    document.getElementById("out7").innerHTML = w * h;
+}
+
+/* 8 */
+function getKeys() {
+    try {
+        let obj = JSON.parse(document.getElementById("objKeys").value);
+        document.getElementById("out8").innerHTML = Object.keys(obj);
+    } catch {
+        document.getElementById("out8").innerHTML = "Invalid JSON";
+    }
+}
+
+/* 9 */
+function mergeObjects() {
+    try {
+        let o1 = JSON.parse(document.getElementById("obj1").value);
+        let o2 = JSON.parse(document.getElementById("obj2").value);
+
+        let merged = Object.assign({}, o1, o2);
+        document.getElementById("out9").innerHTML = JSON.stringify(merged);
+    } catch {
+        document.getElementById("out9").innerHTML = "Invalid JSON";
+    }
+}
+
+/* 10 */
+function sumArray() {
+    let arr = document.getElementById("reduceInput").value.split(",").map(Number);
+    let sum = arr.reduce((t,n)=>t+n,0);
+    document.getElementById("out10").innerHTML = sum;
+}
+
+</script>
+
+</body>
+</html>
